@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Design tokens ───────── */
+:root {
+  --bg: #fafafa;
+  --fg: #121211;
+  --muted: #6b6963;
+  --surface: #efefef;
+  --line: rgb(18 18 17 / 0.12);
+  --line-strong: rgb(18 18 17 / 0.28);
+  --accent: #e5461b;
+  --ink-bg: #121211;
+  --ink-fg: #eeece7;
+  --ink-muted: #8f8d87;
+  --ink-line: rgb(238 236 231 / 0.14);
+  --tech-accent: #7c4dff;
+  --glass-from: rgb(255 255 255 / 0.8);
+  --glass-to: rgb(236 236 236 / 0.5);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-sheen: rgb(255 255 255 / 0.7);
+  --glass-shadow: rgb(18 18 17 / 0.1);
+  --glass-shadow-hover: rgb(18 18 17 / 0.28);
+  --particle: #000000;
+  --particle-link: #1a73e8;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #1c1c1c;
+  --fg: #eeece7;
+  --muted: #8f8d87;
+  --surface: #262626;
+  --line: rgb(238 236 231 / 0.11);
+  --line-strong: rgb(238 236 231 / 0.26);
+  --accent: #ff5a2b;
+  --ink-bg: #121212;
+  --ink-fg: #eeece7;
+  --ink-muted: #8f8d87;
+  --ink-line: rgb(238 236 231 / 0.12);
+  --tech-accent: #c2a4ff;
+  --glass-from: rgb(255 255 255 / 0.085);
+  --glass-to: rgb(255 255 255 / 0.02);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-sheen: rgb(255 255 255 / 0.07);
+  --glass-shadow: rgb(0 0 0 / 0.35);
+  --glass-shadow-hover: rgb(0 0 0 / 0.7);
+  --particle: #ffffff;
+  --particle-link: #00bfff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-ink: var(--ink-bg);
+  --color-ink-fg: var(--ink-fg);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-line: var(--ink-line);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Consistent vertical rhythm for every section. */
+@utility section {
+  padding-block: 4rem;
+  @media (width >= 48rem) {
+    padding-block: 6rem;
+  }
+}
+
+/* Surface that groups related content and keeps text clear of the particle background. */
+@utility card {
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  /* Layers, top to bottom: hover sheen · accent tint · violet tint · glass gradient. */
+  background:
+    linear-gradient(115deg, transparent 40%, var(--glass-sheen) 50%, transparent 60%) 100% 0 / 250% 100% no-repeat,
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 60%),
+    radial-gradient(110% 90% at 0% 100%, color-mix(in srgb, var(--tech-accent) 7%, transparent), transparent 60%),
+    linear-gradient(140deg, var(--glass-from), var(--glass-to));
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 1px 2px var(--glass-shadow),
+    0 10px 30px -18px var(--glass-shadow);
+  /* The sheen snaps back instantly, so it only ever sweeps left → right. */
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease,
+    border-color 0.3s ease,
+    background-position 0s;
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -3px;
+      border-color: var(--card-hover-border, var(--line-strong));
+      background-position:
+        0% 0,
+        0 0,
+        0 0,
+        0 0;
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        0 2px 4px var(--glass-shadow),
+        0 24px 44px -20px var(--glass-shadow-hover);
+      transition:
+        translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease,
+        border-color 0.3s ease,
+        background-position 1s ease;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      translate: none;
+      background-position:
+        100% 0,
+        0 0,
+        0 0,
+        0 0;
+      transition: none;
+    }
+  }
+}
+
+/* Smaller glass tile nested inside a card, tinted by its own --hue. */
+@utility tile {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--hue, var(--accent)) 10%, var(--glass-from)),
+    var(--glass-to) 70%
+  );
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+  transition:
+    translate 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s ease,
+    border-color 0.3s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -4px;
+      border-color: color-mix(in srgb, var(--hue, var(--accent)) 60%, transparent);
+      box-shadow:
+        inset 0 1px 0 var(--glass-edge),
+        0 16px 30px -16px color-mix(in srgb, var(--hue, var(--accent)) 55%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      translate: none;
+    }
+  }
+}
+
+/* Slow drifting glow behind the "current" card. */
+@utility glow-drift {
+  animation: glow-drift 9s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Gentle up-and-down bob for floating badges. */
+@utility float-y {
+  animation: float-y 5s ease-in-out infinite alternate;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* ───────── Y2K photocard (About portrait) ───────── */
+@utility photocard {
+  background: linear-gradient(165deg, #d3e9ff 0%, #a9c8ff 38%, #d6c8ff 72%, #ffd0ea 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 18px 40px -18px rgb(36 86 245 / 0.55);
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -4px;
+      rotate: -1deg;
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.9),
+        0 30px 50px -20px rgb(36 86 245 / 0.7);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      translate: none;
+      rotate: none;
+    }
+  }
+}
+
+@utility twinkle {
+  animation: twinkle 2.8s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+    rotate: 0deg;
+  }
+  50% {
+    scale: 0.55;
+    opacity: 0.45;
+    rotate: 45deg;
+  }
+}
+
+/* Pastel holographic band that keeps sliding across the card. */
+@utility holo {
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.5) 42%,
+    rgb(160 255 240 / 0.35) 48%,
+    rgb(255 170 230 / 0.35) 54%,
+    transparent 66%
+  );
+  background-size: 300% 100%;
+  mix-blend-mode: soft-light;
+  animation: holo 6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+
+@keyframes holo {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes float-y {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.1;
+  }
+  to {
+    transform: translate(-70px, 40px) scale(1.25);
+    opacity: 0.2;
+  }
+}
+
+@utility chip {
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@layer components {
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* ───────── Learning-journey diagrams ───────── */
+@utility dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.flow-line {
+  stroke-dasharray: 4 5;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+.travel-dot {
+  offset-distance: 0%;
+  opacity: 0;
+  animation: travel 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px var(--hue));
+}
+
+.flow-progress {
+  animation: flow-progress linear forwards;
+}
+
+@keyframes flow-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10%,
+  35% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line,
+  .travel-dot {
+    animation: none;
+  }
+}
+
+/* Custom cursor: hide the native pointer only when the custom one is active. */
+html.has-custom-cursor,
+html.has-custom-cursor a,
+html.has-custom-cursor button,
+html.has-custom-cursor [role="button"],
+html.has-custom-cursor label,
+html.has-custom-cursor summary {
+  cursor: none;
+}
