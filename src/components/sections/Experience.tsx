@@ -7,14 +7,14 @@ import {
   Database,
   Globe,
   GraduationCap,
-  Languages,
   Laptop,
   Leaf,
   Sparkles,
   Wrench,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { education, languages, softSkills, type EducationEntry } from "@/data/education";
+import { education, type EducationEntry } from "@/data/education";
+import { Journey } from "@/components/sections/Journey";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -27,9 +27,6 @@ const topicStyles: Record<string, { icon: LucideIcon; hue: string }> = {
   additional: { icon: Wrench, hue: "#d98a06" },
 };
 const fallbackTopic = { icon: Sparkles, hue: "#8b5cf6" };
-
-/** How many of the three level dots are filled for each language level. */
-const levelDots: Record<string, number> = { Native: 3, Intermediate: 2, Beginner: 1 };
 
 /** "Basic Course · 810 hours" → program "Basic Course" + a separate "810 hours" badge. */
 function splitProgram(program: string) {
@@ -100,7 +97,7 @@ function TimelineEntry({ entry }: { entry: EducationEntry }) {
                   href={entry.href}
                   className="group/link inline-flex items-center gap-1 text-sm font-medium text-accent underline-offset-4 hover:underline"
                 >
-                  See learning journey
+                  See what I learned
                   <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover/link:rotate-45" />
                 </a>
               )}
@@ -142,16 +139,16 @@ function TimelineEntry({ entry }: { entry: EducationEntry }) {
   );
 }
 
-export function Education() {
+export function Experience() {
   return (
-    <section id="education" aria-label="Education and training" className="section">
+    <section id="experience" aria-label="Experience" className="section">
       <div className="shell">
         <SectionHeader
-          index="04"
-          label="Education & training"
+          index="05"
+          label="Experience"
           title={
             <>
-              Learning in <em className="text-accent">classrooms</em>, labs and late nights.
+              Education, courses and <em className="text-accent">hands-on</em> training.
             </>
           }
         />
@@ -169,52 +166,7 @@ export function Education() {
           </ol>
         </div>
 
-        <Reveal className="mt-4 pl-12 md:pl-16">
-          <div className="grid gap-4 md:grid-cols-2">
-            <div className="card p-5 md:p-7">
-              <h3 className="flex items-center gap-2.5 text-sm font-medium">
-                <span className="flex size-7 items-center justify-center rounded-full bg-accent/12 text-accent">
-                  <Sparkles className="size-3.5" strokeWidth={1.8} />
-                </span>
-                Soft skills
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {softSkills.map((s) => (
-                  <li key={s} className="chip text-sm">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="card p-5 md:p-7">
-              <h3 className="flex items-center gap-2.5 text-sm font-medium">
-                <span className="flex size-7 items-center justify-center rounded-full bg-accent/12 text-accent">
-                  <Languages className="size-3.5" strokeWidth={1.8} />
-                </span>
-                Languages
-              </h3>
-              <ul className="mt-3 divide-y divide-line">
-                {languages.map((l) => {
-                  const filled = levelDots[l.level] ?? 0;
-                  return (
-                    <li key={l.name} className="flex items-center justify-between gap-4 py-2.5">
-                      <span className="text-base font-medium">{l.name}</span>
-                      <span className="flex items-center gap-3">
-                        <span className="font-mono text-[12px] text-muted">{l.level}</span>
-                        <span className="flex gap-1" aria-hidden>
-                          {[0, 1, 2].map((i) => (
-                            <span key={i} className={`h-1.5 w-5 rounded-full ${i < filled ? "bg-accent" : "bg-fg/12"}`} />
-                          ))}
-                        </span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-        </Reveal>
+        <Journey />
       </div>
     </section>
   );

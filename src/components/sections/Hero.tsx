@@ -9,17 +9,8 @@ import { easeOut } from "@/components/ui/Reveal";
 
 const headline = [
   { text: "Building ideas into" },
-  { text: "meaningful", italic: true },
-  { text: "digital experiences." },
-];
-
-const highlights = ["Computer Science student", "Backend engineering", "Continuous learner", "Practical projects"];
-
-const facts = [
-  { label: "Based in", value: site.location },
-  { label: "Studying", value: "Computer Science, Norton University" },
-  { label: "Training", value: "HRD Center — Advanced Course" },
-  { label: "Focus", value: "Java backend, Spring Boot, Microservices" },
+  { text: "real-world", italic: true },
+  { text: "software." },
 ];
 
 const fadeUp = (delay: number) => ({
@@ -34,26 +25,9 @@ export function Hero() {
   return (
     <section
       id="home"
-      aria-label="Introduction and about me"
+      aria-label="Introduction"
       className="relative isolate flex min-h-[100svh] flex-col overflow-hidden"
     >
-      {/* Old in-page links to #about land here. */}
-      <span id="about" aria-hidden className="absolute top-0" />
-
-      {/* Two slow, soft glows drifting behind the content. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <motion.div
-          animate={{ scale: [1, 1.15, 1], x: [0, 80, 0], y: [0, 40, 0] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/4 left-1/4 size-96 rounded-full bg-[#aed9e0] opacity-[0.22] blur-3xl dark:bg-[#b8f2e6] dark:opacity-[0.12]"
-        />
-        <motion.div
-          animate={{ scale: [1, 1.2, 1], x: [0, -60, 0], y: [0, 60, 0] }}
-          transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-1/4 bottom-1/4 size-80 rounded-full bg-[#aed9e0] opacity-[0.22] blur-3xl dark:bg-[#b8f2e6] dark:opacity-[0.12]"
-        />
-      </div>
-
       <div className="shell flex flex-1 flex-col pt-28 pb-6 md:pt-32 md:pb-8">
         <div className="eyebrow flex items-start justify-between gap-6 text-muted">
           <motion.p {...fadeUp(0.1)}>Hello, I&apos;m {site.name}</motion.p>
@@ -86,67 +60,42 @@ export function Hero() {
               ))}
             </h1>
 
-            <motion.div {...fadeUp(0.6)} className="mt-6 max-w-xl space-y-4 md:mt-8">
-              <p className="text-[17px] leading-relaxed text-fg md:text-xl">
-                Computer Science student passionate about Java backend development, modern web technologies, and
-                AI-powered applications.
-              </p>
-              <p className="text-[15px] leading-relaxed text-muted md:text-base">
-                I&apos;m studying at Norton University and training at HRD Center, where I enjoy understanding{" "}
-                <span className="text-fg">how applications work behind the scenes</span>. Right now I&apos;m going
-                deeper into <span className="text-fg">Spring Boot Microservices</span> and{" "}
-                <span className="text-fg">Local LLM (RAG)</span>, turning concepts into software that actually runs.
-              </p>
-            </motion.div>
+            <motion.p
+              {...fadeUp(0.6)}
+              className="mt-6 max-w-xl text-[17px] leading-relaxed text-muted md:mt-8 md:text-xl"
+            >
+              I&apos;m <span className="text-fg">{site.name}</span>, a Full-Stack and Java Backend Developer in{" "}
+              {site.location}. I build reliable APIs and web apps with Spring Boot and Next.js, and I&apos;m exploring
+              microservices and AI with Local LLMs.
+            </motion.p>
 
-            <motion.ul {...fadeUp(0.7)} className="mt-6 flex flex-wrap gap-2 text-sm">
-              {highlights.map((h) => (
-                <li key={h} className="chip">
-                  {h}
-                </li>
-              ))}
-            </motion.ul>
-
-            <motion.div {...fadeUp(0.8)} className="mt-8 flex flex-wrap gap-3">
+            <motion.div {...fadeUp(0.75)} className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="#projects">
-                View my projects
+                View Projects
                 <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:rotate-[-45deg]" />
               </ButtonLink>
               <ButtonLink href="#contact" variant="outline">
-                Get in touch
+                Contact Me
               </ButtonLink>
             </motion.div>
           </div>
 
-          {/* Right: photocard */}
+          {/* Right: portrait */}
           {hasPortrait && (
             <motion.div
               initial={{ opacity: 0, y: 24, rotate: 2 }}
               animate={{ opacity: 1, y: 0, rotate: 0 }}
               transition={{ duration: 1.1, ease: easeOut, delay: 0.45 }}
-              className="mx-auto w-full max-w-[340px] lg:col-span-5 lg:max-w-[400px]"
+              className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-[440px]"
             >
               <PortraitCard />
             </motion.div>
           )}
         </div>
 
-        {/* Quick facts */}
-        <motion.dl
-          {...fadeUp(0.9)}
-          className="mt-14 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-6 md:mt-16 lg:grid-cols-4"
-        >
-          {facts.map((f) => (
-            <div key={f.label}>
-              <dt className="eyebrow text-muted">{f.label}</dt>
-              <dd className="mt-1.5 text-[14px] leading-snug md:text-[15px]">{f.value}</dd>
-            </div>
-          ))}
-        </motion.dl>
-
         <motion.div
           {...fadeUp(1)}
-          className="mt-6 flex flex-col gap-4 text-[13px] text-muted md:flex-row md:items-center md:justify-between"
+          className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-[13px] md:mt-16 text-muted md:flex-row md:items-center md:justify-between"
         >
           <p className="flex items-start gap-2.5">
             <span className="relative mt-1.5 flex size-2 shrink-0">
@@ -154,7 +103,7 @@ export function Hero() {
               <span className="relative size-2 rounded-full bg-accent" />
             </span>
             <span>
-              <span className="text-fg">Currently learning</span> — {site.currentlyLearning.join(" · ")}
+              <span className="text-fg">Completed the KSHRD Advanced Course</span> — {site.advancedCourseFocus.join(" · ")}
             </span>
           </p>
 
@@ -172,9 +121,9 @@ export function Hero() {
               </a>
             ))}
             <a
-              href="#projects"
+              href="#about"
               className="ml-2 hidden items-center gap-2 transition-colors hover:text-fg md:inline-flex"
-              aria-label="Scroll to Projects section"
+              aria-label="Scroll to About section"
             >
               Scroll <ArrowDown className="size-3.5 animate-bounce motion-reduce:animate-none" />
             </a>

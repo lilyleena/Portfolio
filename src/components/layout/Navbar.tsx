@@ -123,7 +123,7 @@ export function Navbar() {
                     onClick={() => setOpen(false)}
                     className="flex items-baseline gap-4 border-b border-line py-3"
                   >
-                    <span className="eyebrow w-6 text-muted">0{i}</span>
+                    <span className="eyebrow w-6 text-muted">0{i + 1}</span>
                     <span className="font-display text-[1.92rem] leading-none tracking-tight">{item.label}</span>
                   </a>
                 </motion.li>

@@ -116,8 +116,8 @@ export function Skills() {
     >
       <div className="mx-auto w-full max-w-[1000px] px-5">
         <p className="eyebrow text-center text-muted">
-          <span className="text-accent">02</span>
-          <span className="mx-2">/</span>Toolkit
+          <span className="text-accent">03</span>
+          <span className="mx-2">/</span>Tech stack
         </p>
         <Reveal>
           <h2 className="mt-4 mb-10 bg-[linear-gradient(180deg,var(--fg),var(--tech-accent))] bg-clip-text text-center font-display text-[clamp(2rem,4.2vw,3.25rem)] leading-[1.08] uppercase text-transparent md:mb-12">
@@ -147,10 +147,12 @@ export function Skills() {
           ))}
         </div>
 
-        <Reveal className="mt-8 flex items-center justify-center gap-2 text-xs text-muted md:mt-10">
-          <span aria-hidden className="size-1.5 rounded-full bg-accent" />{" "}
-          Currently learning
-        </Reveal>
+        {rows.flat().some((s) => s.learning) && (
+          <Reveal className="mt-8 flex items-center justify-center gap-2 text-xs text-muted md:mt-10">
+            <span aria-hidden className="size-1.5 rounded-full bg-accent" />{" "}
+            Currently learning
+          </Reveal>
+        )}
       </div>
     </section>
   );

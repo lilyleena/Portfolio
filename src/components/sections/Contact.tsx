@@ -11,7 +11,7 @@ export function Contact() {
         <Reveal>
           <div className="card flex flex-col items-center px-6 py-14 text-center md:px-12 md:py-20">
             <p className="eyebrow text-muted">
-              <span className="text-accent">05</span>
+              <span className="text-accent">08</span>
               <span className="mx-2">/</span>Contact
             </p>
 

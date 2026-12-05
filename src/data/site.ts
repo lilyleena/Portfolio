@@ -15,11 +15,12 @@ export const site = {
   // If you set a Telegram username, "https://t.me/<username>" is more reliable.
   telegram: "https://t.me/+855965481110",
 
-  // Optional portrait shown in the About section, e.g. "/images/portrait.jpg" (put the file in /public/images).
+  // Optional portrait shown in the hero photocard, e.g. "/images/portrait.jpg" (put the file in /public/images).
   // Any photo works; it is cropped to a tall frame (crop position: object-[..] in PortraitCard.tsx).
-  portrait: "/images/portrait.webp",
+  portrait: "/images/portrait-headshot.webp",
 
-  currentlyLearning: ["Spring Boot Microservices", "Local LLM (RAG)"],
+  // Shown in the hero strip and the Experience section.
+  advancedCourseFocus: ["Spring Boot Microservices", "Local LLM (RAG)"],
 
   copyrightYear: 2026,
 } as const;
@@ -33,9 +34,10 @@ export const socialLinks: SocialLink[] = [
 ].filter((link) => link.href.length > 0);
 
 export const navItems = [
-  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Stack" },
   { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "journey", label: "Learning Journey" },
+  { id: "experience", label: "Experience" },
+  { id: "achievements", label: "Achievements" },
   { id: "contact", label: "Contact" },
 ] as const;

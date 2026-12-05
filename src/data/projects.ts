@@ -12,12 +12,17 @@ export type ProjectPreviewKind = "webblock" | "kasephal" | "generic";
 /** One screen in a project walkthrough. */
 export type FlowStep = { image: string; label: string; caption: string };
 
+/** One area of a team project that I personally worked on. */
+export type Contribution = { area: string; detail: string };
+
 export type Project = {
   slug: string;
   name: string;
   alias?: string;
   category: string;
   description: string;
+  /** What I personally did on a team project. Omit for solo projects. */
+  contribution?: Contribution[];
   highlights: string[];
   tech: string[];
   layout: "feature" | "split";
@@ -48,7 +53,17 @@ export const projects: Project[] = [
       "Backend and database architecture",
       "Deployment and hosting management",
     ],
-    tech: ["Next.js", "TypeScript", "Java", "Spring Boot", "PostgreSQL", "Docker", "AI Integration"],
+    contribution: [
+      { area: "UX/UI", detail: "Designed the user flows and interface of the platform." },
+      {
+        area: "Frontend",
+        detail: "Built the Visual Web Editor, integrating Puck with shadcn/ui components.",
+      },
+      { area: "Android", detail: "Worked on the Android app." },
+      { area: "Backend", detail: "Built the notification service." },
+      { area: "Docs", detail: "Wrote the project documentation." },
+    ],
+    tech: ["Next.js", "TypeScript", "Puck", "shadcn/ui", "Java", "Spring Boot", "PostgreSQL", "Docker", "AI Integration"],
     layout: "feature",
     preview: "webblock",
     image: "/projects/webblock-3-editor.webp",
@@ -100,6 +115,11 @@ export const projects: Project[] = [
       "Market-price transparency",
       "Product management",
       "Role-based application functionality",
+    ],
+    contribution: [
+      { area: "UX/UI", detail: "Designed the user flows and interface for farmers and buyers." },
+      { area: "Frontend", detail: "Implemented the frontend and integrated it with the backend API." },
+      { area: "Docs", detail: "Wrote the project documentation." },
     ],
     tech: ["Next.js", "TypeScript", "Java", "Spring Boot", "PostgreSQL"],
     layout: "split",

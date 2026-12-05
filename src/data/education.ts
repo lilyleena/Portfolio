@@ -14,10 +14,10 @@ export type EducationEntry = {
 export const education: EducationEntry[] = [
   {
     period: "Jul 27 – Dec 3, 2026",
-    institution: "HRD Center",
+    institution: "Korea Software HRD Center (KSHRD)",
     program: "Advanced Course · 630 hours",
-    status: "current",
-    summary: "Spring Boot Microservices and Local LLM (RAG).",
+    status: "completed",
+    summary: "Completed — Spring Boot Microservices, Local LLM (RAG) and Native Android.",
     topics: [
       {
         label: "AI Engineering",
@@ -33,7 +33,7 @@ export const education: EducationEntry[] = [
   },
   {
     period: "Feb 2 – Jul 9, 2026",
-    institution: "HRD Center",
+    institution: "Korea Software HRD Center (KSHRD)",
     program: "Basic Course · 810 hours",
     status: "completed",
     topics: [
@@ -62,7 +62,7 @@ export const education: EducationEntry[] = [
   },
   {
     period: "May – Aug 2025",
-    institution: "Sister of Code",
+    institution: "Sisters of Code",
     program: "UX/UI and Web Development",
     status: "completed",
   },
@@ -72,12 +72,4 @@ export const education: EducationEntry[] = [
     program: "Bachelor's Degree in Computer Science",
     status: "current",
   },
-];
-
-export const softSkills = ["Time Management", "Communication", "Teamwork"];
-
-export const languages = [
-  { name: "Khmer", level: "Native" },
-  { name: "English", level: "Intermediate" },
-  { name: "Korean", level: "Beginner" },
 ];

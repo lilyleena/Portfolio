@@ -33,7 +33,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "JavaScript", logo: "javascript" },
       { name: "TypeScript", logo: "typescript" },
       { name: "Python", logo: "python" },
-      { name: "Kotlin", logo: "kotlin", learning: true },
+      { name: "Kotlin", logo: "kotlin" },
     ],
   },
   {
@@ -42,7 +42,7 @@ export const skillGroups: SkillGroup[] = [
     icon: "server",
     skills: [
       { name: "Spring Boot", logo: "spring" },
-      { name: "Microservices", learning: true },
+      { name: "Microservices" },
     ],
   },
   {
@@ -60,7 +60,7 @@ export const skillGroups: SkillGroup[] = [
     id: "mobile",
     title: "Mobile Development",
     icon: "smartphone",
-    skills: [{ name: "Android", logo: "android", learning: true }],
+    skills: [{ name: "Android", logo: "android" }],
   },
   {
     id: "database",
@@ -73,9 +73,9 @@ export const skillGroups: SkillGroup[] = [
     title: "AI & Emerging Technologies",
     icon: "sparkles",
     skills: [
-      { name: "Ollama", logo: "ollama", invert: true, learning: true },
-      { name: "LangChain", logo: "langchain", invert: true, learning: true },
-      { name: "Hugging Face", short: "HuggingFace", logo: "huggingface", learning: true },
+      { name: "Ollama", logo: "ollama", invert: true },
+      { name: "LangChain", logo: "langchain", invert: true },
+      { name: "Hugging Face", short: "HuggingFace", logo: "huggingface" },
     ],
   },
   {

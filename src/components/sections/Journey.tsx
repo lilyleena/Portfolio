@@ -5,36 +5,30 @@ import { site } from "@/data/site";
 import { MicroservicesMap } from "@/components/journey/MicroservicesMap";
 import { RagPipeline } from "@/components/journey/RagPipeline";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeader } from "@/components/ui/SectionHeader";
 
 /** Accent colour for each learning track card. */
 const trackHues = ["#38bdf8", "#c2a4ff"];
 
 export function Journey() {
   return (
-    <section id="journey" aria-label="Learning journey" className="section">
-      <div className="shell">
-        <SectionHeader
-          index="03"
-          label="Learning journey"
-          title={
-            <>
-              Where I&apos;m <em className="text-accent">growing</em> right now.
-            </>
-          }
-          intro="After the HRD Center Basic Course, I'm continuing with the Advanced Course — going deeper into backend architecture and AI applications. These are topics I'm actively learning, not areas I claim expertise in."
-        />
+    <div id="journey" className="mt-16 scroll-mt-24 md:mt-20">
+      <Reveal>
+        <h3 className="font-display text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.1]">
+          What the Advanced Course <em className="text-accent">added</em>.
+        </h3>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">
+          After the Basic Course, I completed the KSHRD Advanced Course — going deeper into backend architecture and
+          AI applications through hands-on training.
+        </p>
+      </Reveal>
 
-        <Reveal className="mt-10 md:mt-12">
+        <Reveal className="mt-8">
           <div className="card flex flex-col gap-3 p-5 text-sm sm:flex-row sm:items-center md:px-6">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex size-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-                <span className="relative size-2 rounded-full bg-accent" />
-              </span>
-              <span className="eyebrow">HRD Center · Advanced Course</span>
+              <span className="size-2 rounded-full bg-accent" />
+              <span className="eyebrow">KSHRD · Advanced Course</span>
             </div>
-            <span className="text-muted sm:ml-auto">In progress — {site.currentlyLearning.join(" & ")}</span>
+            <span className="text-muted sm:ml-auto">Completed Dec 2026 — {site.advancedCourseFocus.join(" & ")}</span>
           </div>
         </Reveal>
 
@@ -57,10 +51,10 @@ export function Journey() {
                       {track.index}
                     </p>
                     <p className="eyebrow inline-flex items-center gap-2 rounded-full border border-(--hue)/40 px-3 py-1 text-(--hue)">
-                      <span className="size-1.5 animate-pulse rounded-full bg-(--hue) motion-reduce:animate-none" /> Learning
+                      <span className="size-1.5 rounded-full bg-(--hue)" /> Completed
                     </p>
                   </div>
-                  <h3 className="mt-4 font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.1]">{track.title}</h3>
+                  <h4 className="mt-4 font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.1]">{track.title}</h4>
                   <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{track.description}</p>
                 </div>
 
@@ -89,17 +83,16 @@ export function Journey() {
         <Reveal className="mt-6">
           <div className="card grid gap-6 p-6 md:grid-cols-[1fr_auto_1fr] md:items-center md:p-8">
             <div>
-              <p className="eyebrow text-muted">Already using · Basic Course</p>
+              <p className="eyebrow text-muted">Foundation · Basic Course</p>
               <p className="mt-2 text-[15px] leading-relaxed md:text-base">{foundation.join(" · ")}</p>
             </div>
             <ArrowRight className="size-5 shrink-0 rotate-90 text-accent md:rotate-0" aria-hidden />
             <div>
-              <p className="eyebrow text-muted">Now learning</p>
+              <p className="eyebrow text-muted">Added · Advanced Course</p>
               <p className="mt-2 font-display text-xl">Microservices · Local LLM · RAG</p>
             </div>
           </div>
         </Reveal>
-      </div>
-    </section>
+    </div>
   );
 }

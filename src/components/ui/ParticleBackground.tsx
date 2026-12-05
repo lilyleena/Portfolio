@@ -13,16 +13,15 @@ type Particle = {
 };
 
 /** Particles per 1920×1080 of viewport. */
-const DENSITY = 80;
-const LINK_DISTANCE = 180;
-const LINK_OPACITY = 0.2;
-const GRAB_DISTANCE = 150;
-const SPEED = 1;
+const DENSITY = 40;
+const SPEED = 0.25;
+const MIN_ALPHA = 0.18;
+const MAX_ALPHA = 0.5;
 
 /**
- * Fixed, decorative particle network behind the whole page: drifting dots joined by
- * faint lines, with lines reaching out to the pointer. Colours come from the
- * `--particle` / `--particle-link` tokens, so it follows the light/dark theme.
+ * Fixed, decorative background for the whole page: a sparse field of small dots
+ * that drift slowly and gently fade in and out. No lines, no pointer effects.
+ * The colour comes from the `--particle` token, so it follows the light/dark theme.
  */
 export function ParticleBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -37,26 +36,23 @@ export function ParticleBackground() {
     let height = 0;
     const particles: Particle[] = [];
     let dot = "#ffffff";
-    let link = "#00bfff";
     let frame = 0;
-    const pointer = { x: -9999, y: -9999 };
 
     const readColors = () => {
       const styles = getComputedStyle(document.documentElement);
       dot = styles.getPropertyValue("--particle").trim() || dot;
-      link = styles.getPropertyValue("--particle-link").trim() || link;
     };
 
     const spawn = (): Particle => {
       const angle = Math.random() * Math.PI * 2;
-      const speed = Math.random() * SPEED * 0.5;
+      const speed = SPEED * (0.3 + Math.random() * 0.7);
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
-        r: 2.5 + Math.random() * 0.5,
-        alpha: 0.3 + Math.random() * 0.3,
+        r: 0.8 + Math.random() * 1.2,
+        alpha: MIN_ALPHA + Math.random() * (MAX_ALPHA - MIN_ALPHA),
         alphaDir: Math.random() < 0.5 ? -1 : 1,
       };
     };
@@ -70,36 +66,14 @@ export function ParticleBackground() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const target = Math.round((DENSITY * width * height) / (1920 * 1080));
-      const count = Math.max(24, Math.min(target, 140));
+      const count = Math.max(14, Math.min(target, 60));
       if (particles.length > count) particles.length = count;
       while (particles.length < count) particles.push(spawn());
       draw();
     };
 
-    const line = (x1: number, y1: number, x2: number, y2: number, alpha: number) => {
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-    };
-
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = link;
-
-      for (let i = 0; i < particles.length; i++) {
-        const a = particles[i];
-        for (let j = i + 1; j < particles.length; j++) {
-          const b = particles[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < LINK_DISTANCE) line(a.x, a.y, b.x, b.y, LINK_OPACITY * (1 - d / LINK_DISTANCE));
-        }
-        const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-        if (dp < GRAB_DISTANCE) line(a.x, a.y, pointer.x, pointer.y, LINK_OPACITY * (1 - dp / GRAB_DISTANCE) + 0.1);
-      }
-
       ctx.fillStyle = dot;
       for (const p of particles) {
         ctx.globalAlpha = p.alpha;
@@ -120,8 +94,8 @@ export function ParticleBackground() {
         if (p.y < -p.r) p.y = height + p.r;
         else if (p.y > height + p.r) p.y = -p.r;
 
-        p.alpha += p.alphaDir * 0.002;
-        if (p.alpha > 0.6 || p.alpha < 0.3) p.alphaDir *= -1;
+        p.alpha += p.alphaDir * 0.0015;
+        if (p.alpha > MAX_ALPHA || p.alpha < MIN_ALPHA) p.alphaDir *= -1;
       }
       draw();
       frame = requestAnimationFrame(step);
@@ -131,14 +105,6 @@ export function ParticleBackground() {
       cancelAnimationFrame(frame);
       if (reduceMotion.matches || document.hidden) draw();
       else frame = requestAnimationFrame(step);
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-    };
-    const onPointerLeave = () => {
-      pointer.x = pointer.y = -9999;
     };
 
     const themeObserver = new MutationObserver(() => {
@@ -152,8 +118,6 @@ export function ParticleBackground() {
     start();
 
     window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onPointerLeave);
     document.addEventListener("visibilitychange", start);
     reduceMotion.addEventListener("change", start);
 
@@ -161,8 +125,6 @@ export function ParticleBackground() {
       cancelAnimationFrame(frame);
       themeObserver.disconnect();
       window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onPointerMove);
-      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", start);
       reduceMotion.removeEventListener("change", start);
     };

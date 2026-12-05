@@ -10,8 +10,8 @@ export function Projects() {
     <section id="projects" aria-label="Selected projects" className="section">
       <div className="shell">
         <SectionHeader
-          index="01"
-          label="Selected work"
+          index="04"
+          label="Featured projects"
           title={
             <>
               Projects I&apos;ve <em className="text-accent">built</em>, from idea to architecture.
@@ -31,7 +31,7 @@ export function Projects() {
               <Plus className="size-5 text-accent" strokeWidth={1.5} /> More projects on the way
             </p>
             <p className="max-w-md text-sm text-muted">
-              Upcoming backend, microservices and RAG projects from my HRD Center Advanced Course will be added here.
+              Backend, microservices and RAG projects from my KSHRD Advanced Course will be added here.
             </p>
           </div>
         </Reveal>
@@ -110,6 +110,20 @@ function ProjectCard({ project, number, reverse }: { project: Project; number: n
           </div>
 
           <p className="text-[15px] leading-relaxed text-muted md:text-base">{project.description}</p>
+
+          {project.contribution && (
+            <div className="rounded-xl border border-line p-4">
+              <p className="eyebrow text-muted">My contribution</p>
+              <dl className="mt-3 space-y-2.5 text-[15px]">
+                {project.contribution.map((c) => (
+                  <div key={c.area} className="grid gap-x-4 gap-y-0.5 sm:grid-cols-[5.5rem_1fr]">
+                    <dt className="pt-0.5 font-mono text-[11px] tracking-wider text-accent uppercase">{c.area}</dt>
+                    <dd className="leading-relaxed">{c.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
 
           <ul className="grid gap-x-6 gap-y-2 text-[15px] sm:grid-cols-2">
             {project.highlights.map((h) => (
