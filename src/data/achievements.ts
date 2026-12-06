@@ -11,6 +11,8 @@ export type Certificate = {
   issuer: string;
   date: string;
   image?: string;
+  /** Portrait scans: pixel size of `image`, shown as a framed document on a mat. */
+  framed?: { width: number; height: number };
   credential?: string;
 };
 
@@ -37,6 +39,13 @@ export const certificates: Certificate[] = [
     credential: "/certificates/hrd-basic-course.webp",
   },
   {
+    title: "Coding Challenge 2026 — Certificate of Participation",
+    issuer: "Korea Software HRD Center · KSGA · Webcash Group",
+    date: "May 2026",
+    image: "/certificates/hrd-coding-challenge.webp",
+    credential: "/certificates/hrd-coding-challenge.webp",
+  },
+  {
     title: "Website Development and UX/UI Design — 14-week Employment Skills Program",
     issuer: "Sisters of Code",
     date: "Sep 2025",
@@ -48,6 +57,7 @@ export const certificates: Certificate[] = [
     issuer: "Norton University · College of Arts, Humanities and Languages",
     date: "Nov 2024",
     image: "/certificates/norton-writing-competition.webp",
+    framed: { width: 1040, height: 1682 },
     credential: "/certificates/norton-writing-competition.webp",
   },
 ];
@@ -62,6 +72,11 @@ export const milestones: Milestone[] = [
     date: "Jul 2026",
     title: "Completed HRD Center Basic Course",
     detail: "810 hours of Java, Spring Boot, web and database training.",
+  },
+  {
+    date: "Apr 2026",
+    title: "Competed in HRD Center Coding Challenge 2026",
+    detail: "Built the \"HRD Community Platform\", a full-stack app, as a team within 36 hours.",
   },
   {
     date: "Aug 2025",

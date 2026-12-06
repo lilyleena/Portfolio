@@ -7,7 +7,20 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 function CertificateCard({ cert }: { cert: Certificate }) {
   return (
     <article className="card flex h-full flex-col overflow-hidden">
-      {cert.image ? (
+      {cert.image && cert.framed ? (
+        // Portrait scan: show it at its real shape on a soft mat with a shadow,
+        // so it reads as a framed document instead of a thin strip.
+        <div className="flex aspect-[4/3] items-center justify-center border-b border-line bg-fg/[0.05] p-4">
+          <Image
+            src={cert.image}
+            alt={`${cert.title} certificate`}
+            width={cert.framed.width}
+            height={cert.framed.height}
+            className="h-full w-auto rounded-[3px] bg-white shadow-[0_1px_2px_rgb(0_0_0/0.08),0_10px_24px_-8px_rgb(0_0_0/0.22)] ring-1 ring-black/5"
+            sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 60vw"
+          />
+        </div>
+      ) : cert.image ? (
         <div className="relative aspect-[4/3] border-b border-line bg-fg/[0.03]">
           <Image
             src={cert.image}

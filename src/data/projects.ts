@@ -181,4 +181,99 @@ export const projects: Project[] = [
     github: "",
     demo: "https://cozy-task.vercel.app/",
   },
+  {
+    slug: "quizly",
+    name: "Quizly",
+    category: "Classroom Quiz App",
+    description:
+      "Quizly is a quiz app for the classroom. Teachers create quizzes with points and explanations, students take the quizzes assigned to their class, and the results show each score and how every question went.",
+    highlights: [
+      "Quiz builder with points and explanations",
+      "Classrooms with assigned quizzes",
+      "Multiple-choice and true/false questions",
+      "Instant grading with a running score",
+      "Score and per-question analytics",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Java", "Spring Boot", "PostgreSQL", "Keycloak", "Docker"],
+    layout: "feature",
+    preview: "generic",
+    image: "/projects/quizly-1-dashboard.webp",
+    flow: [
+      {
+        image: "/projects/quizly-1-dashboard.webp",
+        label: "Teacher dashboard",
+        caption: "Quizzes, classrooms, open assignments and the latest submissions at a glance.",
+      },
+      {
+        image: "/projects/quizly-2-quizzes.webp",
+        label: "Manage quizzes",
+        caption: "Drafts and published quizzes in one list, by subject and question count.",
+      },
+      {
+        image: "/projects/quizly-3-questions.webp",
+        label: "Write questions",
+        caption: "Single-choice and true/false questions with points, answers and explanations.",
+      },
+      {
+        image: "/projects/quizly-4-classroom.webp",
+        label: "Run a classroom",
+        caption: "Share a join code, then assign quizzes with opening times and deadlines.",
+      },
+      {
+        image: "/projects/quizly-5-results.webp",
+        label: "See results",
+        caption: "Completion, average score and each student's best attempt.",
+      },
+      {
+        image: "/projects/quizly-6-analysis.webp",
+        label: "Analyze questions",
+        caption: "How the class answered each question, to see what needs reteaching.",
+      },
+    ],
+    github: "",
+    demo: "https://quizly-pied.vercel.app/",
+  },
+  {
+    slug: "acne-studios",
+    name: "Acne Studios Clone",
+    category: "E-commerce Website",
+    note: "My first project: a study clone of the Acne Studios store, not affiliated with the brand.",
+    description:
+      "A multi-page fashion store built with plain HTML, CSS and JavaScript while learning web development. It recreates the Acne Studios shopping experience, from browsing collections to a working cart.",
+    highlights: [
+      "Men, women, accessories and shoes collections",
+      "Product detail popup with Add to Cart",
+      "Cart saved in localStorage, with quantities and totals",
+      "Responsive layout for mobile, tablet and desktop",
+      "About, contact, FAQ and login pages",
+    ],
+    tech: ["HTML", "CSS", "JavaScript"],
+    layout: "split",
+    preview: "generic",
+    image: "/projects/acne-studios-1-home.webp",
+    flow: [
+      {
+        image: "/projects/acne-studios-1-home.webp",
+        label: "Home page",
+        caption: "A full-width campaign banner with links to every collection.",
+      },
+      {
+        image: "/projects/acne-studios-2-collection.webp",
+        label: "Browse a collection",
+        caption: "Product cards with image, name and price for each category.",
+      },
+      {
+        image: "/projects/acne-studios-3-product.webp",
+        label: "View a product",
+        caption: "A detail popup opens over the page with an Add to Cart button.",
+      },
+      {
+        image: "/projects/acne-studios-4-cart.webp",
+        label: "Shopping cart",
+        caption: "Change quantities and see the summary with shipping and total.",
+      },
+    ],
+    github: "https://github.com/lilyleena/Acne-Studios",
+    demo: "https://acne-studios-tau.vercel.app/",
+  },
 ];
