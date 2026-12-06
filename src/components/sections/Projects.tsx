@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, FolderGit2, Plus } from "lucide-react";
 import { projects, type Project } from "@/data/projects";
 import { ProjectFlow } from "@/components/projects/ProjectFlow";
 import { ProjectPreview } from "@/components/projects/ProjectPreview";
+import { ProjectVideo } from "@/components/projects/ProjectVideo";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -85,7 +86,11 @@ function ProjectCard({ project, number, reverse }: { project: Project; number: n
                 project.image ? "aspect-[1728/1117]" : "aspect-[4/3]"
               }`}
             >
-              <ProjectPreview project={project} priority={number === 1} />
+              {project.video ? (
+                <ProjectVideo name={project.name} src={project.video} poster={project.image ?? ""} />
+              ) : (
+                <ProjectPreview project={project} priority={number === 1} />
+              )}
             </div>
           )}
         </div>

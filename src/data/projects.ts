@@ -33,6 +33,8 @@ export type Project = {
   imageHover?: string;
   /** For a tall full-page screenshot: show the top, and scroll down the page while the card is hovered. */
   scrollOnHover?: boolean;
+  /** Screen recording of the live site (mp4), played on hover. `image` is used as its poster. */
+  video?: string;
   /** Ordered real screens that play as an animated "how it works" walkthrough instead of a single image. */
   flow?: FlowStep[];
   github?: string;
@@ -232,6 +234,28 @@ export const projects: Project[] = [
     ],
     github: "",
     demo: "https://quizly-pied.vercel.app/",
+  },
+  {
+    slug: "koh-kong",
+    name: "Koh Kong",
+    category: "Destination Landing Page",
+    note: "A visual portfolio piece, not a booking or travel service.",
+    description:
+      "An editorial landing page for Koh Kong, on Cambodia's southern coast. It tells the story of the coast, the ocean, five places on the map and the wild interior through large type, scroll-driven photo sequences and hand-drawn details.",
+    highlights: [
+      "Full-screen drone video hero",
+      "Horizontal scroll photo sequence for the ocean",
+      "Illustrated map that pins each destination as you scroll",
+      "Full-bleed nature sections with hand-drawn annotations",
+      "Responsive editorial layout with credited photography",
+    ],
+    tech: ["Next.js"],
+    layout: "split",
+    preview: "generic",
+    image: "/projects/kohkong-poster.webp",
+    video: "/projects/kohkong-scroll.mp4",
+    github: "",
+    demo: "https://kohkong-landing.vercel.app/",
   },
   {
     slug: "acne-studios",
