@@ -11,7 +11,18 @@ const STEP_MS = 3200;
  * Walkthrough of how a product works: real screens cross-fade in order while a step bar
  * shows progress. Hovering pauses it; clicking a step jumps to it.
  */
-export function ProjectFlow({ name, steps, priority = false }: { name: string; steps: FlowStep[]; priority?: boolean }) {
+export function ProjectFlow({
+  name,
+  steps,
+  priority = false,
+  device = "desktop",
+}: {
+  name: string;
+  steps: FlowStep[];
+  priority?: boolean;
+  /** "phone": portrait mobile screens, shown in a phone frame with the neighbouring screens beside it. */
+  device?: "desktop" | "phone";
+}) {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -42,21 +53,25 @@ export function ProjectFlow({ name, steps, priority = false }: { name: string; s
       aria-label={`How ${name} works, step by step`}
     >
       <div className="relative aspect-[1728/1117] w-full overflow-hidden rounded-xl border border-line bg-surface">
-        {steps.map((step, i) => (
-          <Image
-            key={step.image}
-            src={step.image}
-            alt={i === active ? `${name}: ${step.label}` : ""}
-            aria-hidden={i !== active}
-            fill
-            priority={priority && i === 0}
-            // Served as-is: the files are already sized for sharp text on high-density screens.
-            unoptimized
-            className={`object-cover object-top transition-[opacity,transform] duration-700 ease-out ${
-              i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
-            }`}
-          />
-        ))}
+        {device === "phone" ? (
+          <PhoneCarousel name={name} steps={steps} active={active} priority={priority} />
+        ) : (
+          steps.map((step, i) => (
+            <Image
+              key={step.image}
+              src={step.image}
+              alt={i === active ? `${name}: ${step.label}` : ""}
+              aria-hidden={i !== active}
+              fill
+              priority={priority && i === 0}
+              // Served as-is: the files are already sized for sharp text on high-density screens.
+              unoptimized
+              className={`object-cover object-top transition-[opacity,transform] duration-700 ease-out ${
+                i === active ? "scale-100 opacity-100" : "scale-[1.03] opacity-0"
+              }`}
+            />
+          ))
+        )}
 
         {/* Step badge + play/pause over the screen */}
         <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3">
@@ -109,5 +124,58 @@ export function ProjectFlow({ name, steps, priority = false }: { name: string; s
         <span className="font-medium text-fg">{current.label}.</span> {current.caption}
       </figcaption>
     </figure>
+  );
+}
+
+/** Mobile screens in phone frames: the active one centred, the previous and next ones dimmed beside it. */
+function PhoneCarousel({
+  name,
+  steps,
+  active,
+  priority,
+}: {
+  name: string;
+  steps: FlowStep[];
+  active: number;
+  priority: boolean;
+}) {
+  const n = steps.length;
+  return (
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "radial-gradient(70% 90% at 50% 45%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%)",
+      }}
+    >
+      {steps.map((step, i) => {
+        // Shortest signed distance from the active step, wrapping around the ends.
+        let d = (i - active + n) % n;
+        if (d > n / 2) d -= n;
+        const visible = Math.abs(d) <= 1;
+        return (
+          <div
+            key={step.image}
+            aria-hidden={d !== 0}
+            className="absolute top-[7%] bottom-[13%] left-1/2 aspect-[390/844] overflow-hidden rounded-[7%/3.3%] border-[3px] border-fg/80 bg-bg shadow-[0_18px_40px_-18px_rgba(0,0,0,0.55)] transition-[transform,opacity] duration-700 ease-out"
+            style={{
+              transform: `translateX(calc(-50% + ${d * 118}%)) scale(${d === 0 ? 1 : 0.84})`,
+              opacity: d === 0 ? 1 : visible ? 0.4 : 0,
+              zIndex: d === 0 ? 2 : 1,
+            }}
+          >
+            <Image
+              src={step.image}
+              alt={d === 0 ? `${name}: ${step.label}` : ""}
+              fill
+              sizes="(min-width: 1024px) 220px, 40vw"
+              priority={priority && i === 0}
+              unoptimized
+              className="object-cover object-top"
+            />
+          </div>
+        );
+      })}
+    </div>
   );
 }

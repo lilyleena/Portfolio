@@ -37,6 +37,8 @@ export type Project = {
   video?: string;
   /** Ordered real screens that play as an animated "how it works" walkthrough instead of a single image. */
   flow?: FlowStep[];
+  /** Screens in `flow` are portrait mobile screenshots: show them in a phone frame. */
+  device?: "desktop" | "phone";
   github?: string;
   demo?: string;
 };
@@ -234,6 +236,59 @@ export const projects: Project[] = [
     ],
     github: "",
     demo: "https://quizly-pied.vercel.app/",
+  },
+  {
+    slug: "flushii",
+    name: "Flushii",
+    category: "Telegram Mini App",
+    description:
+      "Flushii is a privacy-first social photobooth that runs inside Telegram. Snap or upload photos, style them into photo strips with filters, pixel stickers, text and frames, or invite friends to fill the slots in real time, then download or share the result.",
+    highlights: [
+      "Photo strip templates and custom grid layouts",
+      "Editor with filters, pixel stickers, text and frames",
+      "Live group booths with invite links and QR codes",
+      "Photos sent peer to peer over WebRTC, never stored on a server",
+      "Telegram login, haptics and sharing, with export sized for stories",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Telegram Mini Apps", "WebSocket", "WebRTC", "Canvas API", "Zustand", "Playwright"],
+    layout: "feature",
+    preview: "generic",
+    image: "/projects/flushii-1-home.webp",
+    device: "phone",
+    flow: [
+      {
+        image: "/projects/flushii-1-home.webp",
+        label: "Open in Telegram",
+        caption: "Start a photo strip on your own or invite friends to a group booth.",
+      },
+      {
+        image: "/projects/flushii-2-photos.webp",
+        label: "Add photos",
+        caption: "Take shots with the camera booth or upload them to fill each slot.",
+      },
+      {
+        image: "/projects/flushii-3-editor.webp",
+        label: "Decorate the strip",
+        caption: "Add filters, pixel stickers, text and frames, then drag them into place.",
+      },
+      {
+        image: "/projects/flushii-4-export.webp",
+        label: "Export",
+        caption: "Download as a photo strip, story or square, in PNG or JPEG.",
+      },
+      {
+        image: "/projects/flushii-5-booth.webp",
+        label: "Group booth",
+        caption: "Friends each fill a slot live. Their photos go straight to the host's device.",
+      },
+      {
+        image: "/projects/flushii-6-invite.webp",
+        label: "Invite friends",
+        caption: "Share a link in Telegram or let friends nearby scan the QR code.",
+      },
+    ],
+    github: "https://github.com/lilyleena/flushii",
+    demo: "https://t.me/flushiibot/flushii",
   },
   {
     slug: "koh-kong",

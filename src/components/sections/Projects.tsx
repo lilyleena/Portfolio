@@ -79,7 +79,7 @@ function ProjectCard({ project, number, reverse }: { project: Project; number: n
       >
         <div className={reverse ? "lg:order-2" : ""}>
           {project.flow ? (
-            <ProjectFlow name={project.name} steps={project.flow} priority={number === 1} />
+            <ProjectFlow name={project.name} steps={project.flow} priority={number === 1} device={project.device} />
           ) : (
             <div
               className={`w-full overflow-hidden rounded-xl border border-line ${
